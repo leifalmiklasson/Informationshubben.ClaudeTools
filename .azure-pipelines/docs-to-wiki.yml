@@ -1,0 +1,33 @@
+name: docs-publish-ClaudeTools
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - docs/**
+
+pr: none
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+resources:
+  repositories:
+    - repository: templateRepo
+      type: git
+      name: Informationshubben/Informationshubben.Docs
+      ref: refs/heads/main
+    - repository: targetRepo
+      type: git
+      name: Informationshubben/Informationshubben.Docs
+      ref: refs/heads/main
+
+steps:
+- template: templates/publish-docs-generic.yml@templateRepo
+  parameters:
+    sourceDocs: 'docs'
+    targetFolder: 'ClaudeTools'
+    targetBranch: 'main'
+    commitMessage: 'Update ClaudeTools docs from Informationshubben.ClaudeTools'
